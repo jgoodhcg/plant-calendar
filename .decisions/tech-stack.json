@@ -1,0 +1,118 @@
+{
+  "decision": {
+    "status": "accepted",
+    "statement": "Which tech stack for the plant calendar embeddable widget?",
+    "description": "Building an embeddable plant calendar widget. Targets a div by ID via a script tag. Will live on pages we control (Digital Ocean Spaces or own site), so shadow DOM style isolation is not needed — CSS scoped by ID prefix is sufficient. Shadow DOM can be added later if third-party embedding becomes a requirement. User prefers TypeScript + Bun. Comes from Clojure/re-frame and htmx background — values simplicity, HTML-first, unidirectional data flow. Tailwind is not a hard requirement; vanilla CSS is fine.",
+    "selected_option": "Preact + Bun",
+    "rationale": "Best balance of simplicity and DX. Bun handles everything (bundler, package manager, dev server). Preact's JSX is the most productive format for AI-assisted development — declarative views, composable components, Signals for lightweight state. Nearly as simple as vanilla TS to set up but avoids the manual DOM boilerplate that slows iteration. Shadow DOM and Tailwind dropped as requirements, eliminating the main arguments for Svelte/Lit."
+  },
+  "options": [
+    { "label": "Vanilla TS + Bun", "description": "No framework. TypeScript with manual DOM creation. Vanilla CSS scoped by ID prefix. Bun bundles to single file. Zero dependencies." },
+    { "label": "Preact + Bun", "description": "Preact (3kb) for declarative JSX rendering. Vanilla CSS scoped by ID prefix. Preact Signals for state. Bun bundles." },
+    { "label": "Lit + Bun", "description": "Lit (~5kb) for web components. CSS-in-JS via tagged template literals. Google-backed. Could optionally use shadow DOM later if needed." },
+    { "label": "Svelte 5 + Vite", "description": "Svelte 5 compiles to vanilla JS with near-zero runtime. Vite for builds (no Svelte plugin for Bun bundler). Bun still used as package manager." },
+    { "label": "SolidJS + Vite", "description": "SolidJS (~7kb) compiles JSX to direct DOM manipulation — no virtual DOM. Fine-grained reactivity via signals. Vite for builds." },
+    { "label": "Inferno + Bun", "description": "Inferno (~9kb) is the fastest virtual DOM library with React-compatible API. Bun bundles. Mature but less actively developed." }
+  ],
+  "criteria": [
+    {
+      "name": "Bundle Size",
+      "cells": {
+        "Vanilla TS + Bun": { "text": "Zero framework overhead. Just your code + CSS. Smallest possible output.", "color": "green" },
+        "Preact + Bun": { "text": "~4kb gzipped for Preact + Signals. Very small." },
+        "Lit + Bun": { "text": "~5kb gzipped." },
+        "Svelte 5 + Vite": { "text": "Svelte compiles away. Output is vanilla JS, comparable to hand-written code.", "color": "green" },
+        "SolidJS + Vite": { "text": "~7kb gzipped. Compiles to direct DOM ops, no VDOM overhead." },
+        "Inferno + Bun": { "text": "~9kb gzipped. Largest of the lightweight options.", "color": "yellow" }
+      }
+    },
+    {
+      "name": "Day-One Productivity",
+      "cells": {
+        "Vanilla TS + Bun": { "text": "bun init, write code, bun build. Rendering a calendar in minutes. All time goes to app code.", "color": "green" },
+        "Preact + Bun": { "text": "bun init, add preact, configure JSX in tsconfig. Productive fast.", "color": "green" },
+        "Lit + Bun": { "text": "Straightforward setup. Need to learn Lit's decorator/property model. New API surface.", "color": "yellow" },
+        "Svelte 5 + Vite": { "text": "vite.config.ts + Svelte plugin. Not terrible without the custom element / shadow DOM / Tailwind config, but still more moving parts than Bun-only options.", "color": "yellow" },
+        "SolidJS + Vite": { "text": "Vite + Solid plugin. Similar to Svelte setup.", "color": "yellow" },
+        "Inferno + Bun": { "text": "Similar to Preact. Bun handles JSX. Quick to start." }
+      }
+    },
+    {
+      "name": "AI Iteration Speed",
+      "cells": {
+        "Vanilla TS + Bun": { "text": "Manual DOM code is verbose and error-prone. Lots of createElement/appendChild boilerplate. Re-rendering on state change requires manual diffing or full rebuilds.", "color": "yellow" },
+        "Preact + Bun": { "text": "JSX is well-understood by AI. Component model keeps views composable. Signals simplify state.", "color": "green" },
+        "Lit + Bun": { "text": "Less common in AI training data. Template literal HTML is slightly awkward.", "color": "yellow" },
+        "Svelte 5 + Vite": { "text": ".svelte component format is intuitive. But Svelte 5 runes ($state/$derived) are new — most AI training data uses Svelte 4 syntax. Expect some outdated patterns.", "color": "yellow" },
+        "SolidJS + Vite": { "text": "JSX syntax is familiar. But Solid's reactivity has gotchas (no destructuring props, different mental model) that trip up AI.", "color": "yellow" },
+        "Inferno + Bun": { "text": "React-compatible API so AI generates it easily. Smaller community means fewer training examples." }
+      }
+    },
+    {
+      "name": "Build Simplicity",
+      "cells": {
+        "Vanilla TS + Bun": { "text": "bun build src/index.ts --outdir dist. One command. Nothing else.", "color": "green" },
+        "Preact + Bun": { "text": "Bun build with JSX transform. Slightly more config but still simple.", "color": "green" },
+        "Lit + Bun": { "text": "Bun builds Lit fine. No extra tooling needed." },
+        "Svelte 5 + Vite": { "text": "Vite + @sveltejs/vite-plugin-svelte. Replaces Bun bundler with Vite. More config.", "color": "yellow" },
+        "SolidJS + Vite": { "text": "Vite + vite-plugin-solid. Same Vite dependency.", "color": "yellow" },
+        "Inferno + Bun": { "text": "Bun builds Inferno with JSX transform. Similar to Preact." }
+      }
+    },
+    {
+      "name": "Ecosystem Stability / Lock-in",
+      "cells": {
+        "Vanilla TS + Bun": { "text": "Platform APIs only. No lock-in. Works forever.", "color": "green" },
+        "Preact + Bun": { "text": "Stable, maintained, React-compatible. Easy to migrate to/from React if needed.", "color": "green" },
+        "Lit + Bun": { "text": "Google-backed. Web components are a platform standard. Low risk." },
+        "Svelte 5 + Vite": { "text": ".svelte is a proprietary format — no incremental migration path. Svelte 5 runes are a major API shift from v4.", "color": "yellow" },
+        "SolidJS + Vite": { "text": "Small but passionate community. Standard JSX so migration is feasible." },
+        "Inferno + Bun": { "text": "Development has slowed significantly. Risk of becoming unmaintained.", "color": "red" }
+      }
+    },
+    {
+      "name": "Simplicity (for someone from Clojure/htmx)",
+      "cells": {
+        "Vanilla TS + Bun": { "text": "No abstractions to learn. But manual DOM wiring is tedious and the opposite of declarative. You'd be hand-rolling what re-frame gave you for free.", "color": "yellow" },
+        "Preact + Bun": { "text": "JSX is a step back toward React-era patterns. But Signals are conceptually close to reagent atoms and the component model is straightforward." },
+        "Lit + Bun": { "text": "Template literals feel somewhat like hiccup. Decorators and class-based components add ceremony." },
+        "Svelte 5 + Vite": { "text": "HTML-first like htmx. Write HTML, sprinkle in reactive state. No JSX, no virtual DOM, no hooks. Closest to the htmx/hiccup mental model.", "color": "green" },
+        "SolidJS + Vite": { "text": "Looks like React but has subtle gotchas. Easy to write code that silently breaks reactivity.", "color": "yellow" },
+        "Inferno + Bun": { "text": "React-compatible API means React-era complexity. If you moved away from React, this is going back." }
+      }
+    },
+    {
+      "name": "Unidirectional Data Flow (re-frame pattern)",
+      "cells": {
+        "Vanilla TS + Bun": { "text": "You'd build your own app-db + events + subscriptions. Full control but all manual wiring." },
+        "Preact + Bun": { "text": "Preact Signals are reactive atoms — closer to reagent ratoms than re-frame. Could add a thin dispatch/subscribe layer on top." },
+        "Lit + Bun": { "text": "Reactive properties per component. State tends to scatter. No centralized store pattern out of the box." },
+        "Svelte 5 + Vite": { "text": "$state runes are reactive atoms. Easy to build a single store with $derived state (like re-frame subscriptions). Event dispatch is just function calls. Closest to re-frame without a library.", "color": "green" },
+        "SolidJS + Vite": { "text": "Signals + createStore give fine-grained reactivity but the model is bottom-up, not top-down like re-frame.", "color": "yellow" },
+        "Inferno + Bun": { "text": "Redux maps directly to re-frame — but that's a lot of boilerplate for a widget." }
+      }
+    },
+    {
+      "name": "Proportionality (is a framework warranted?)",
+      "cells": {
+        "Vanilla TS + Bun": { "text": "Frost dates + plant selections = computed dates = render. Mostly computation + display. Vanilla TS matches the problem's actual complexity.", "color": "green" },
+        "Preact + Bun": { "text": "Lightweight enough to justify. Saves real pain on DOM updates when toggling plants or switching views.", "color": "green" },
+        "Lit + Bun": { "text": "Adds a learning curve for a relatively simple UI. Strongest case would be if shadow DOM isolation were needed." },
+        "Svelte 5 + Vite": { "text": "Svelte compiles away so runtime cost is proportional. But Vite replaces Bun bundler and adds config for what is fundamentally a calendar renderer." },
+        "SolidJS + Vite": { "text": "Fine-grained reactivity is overkill. The app doesn't have performance-sensitive frequent updates." },
+        "Inferno + Bun": { "text": "Fastest VDOM library, but speed is not a constraint for a calendar that re-renders on config changes." }
+      }
+    },
+    {
+      "name": "Future-proofing for shadow DOM (if ever needed)",
+      "cells": {
+        "Vanilla TS + Bun": { "text": "attachShadow() is a one-line change. Move your render target from the div to a shadow root. CSS already scoped by convention, so it ports cleanly." },
+        "Preact + Bun": { "text": "Same — render into shadowRoot instead of the div. Straightforward migration." },
+        "Lit + Bun": { "text": "Shadow DOM is Lit's default mode. Trivial to enable. This is its home turf.", "color": "green" },
+        "Svelte 5 + Vite": { "text": "customElement: true compiler flag. Supported but historically second-class — known rough edges with slots, events, and prop typing.", "color": "yellow" },
+        "SolidJS + Vite": { "text": "solid-element community library or manual wrapper. Doable but not first-class." },
+        "Inferno + Bun": { "text": "Manual shadow DOM wrapper. No framework support." }
+      }
+    }
+  ]
+}

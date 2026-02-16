@@ -4,14 +4,16 @@
   color: #1a1a1a;
 }
 
+/* Layout */
+
 .pc-widget {
-  max-width: 900px;
+  max-width: 1200px;
   margin: 0 auto;
   padding: 1rem;
 }
 
 .pc-header {
-  margin-bottom: 1.5rem;
+  margin-bottom: 1rem;
 }
 
 .pc-title {
@@ -20,45 +22,358 @@
   margin: 0 0 0.75rem;
 }
 
-.pc-tabs {
+.pc-body {
   display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+}
+
+.pc-calendar-area {
+  flex: 1;
+  min-width: 0;
+}
+
+.pc-sidebar {
+  width: 300px;
+  flex-shrink: 0;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+@media (max-width: 768px) {
+  .pc-body {
+    flex-direction: column;
+  }
+  .pc-sidebar {
+    width: 100%;
+    max-height: none;
+  }
+}
+
+/* Config bar */
+
+.pc-config {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: flex-end;
+  padding: 0.75rem;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.5rem;
+}
+
+.pc-config-dates {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.pc-config-label {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #374151;
   gap: 0.25rem;
-  border-bottom: 2px solid #e5e7eb;
 }
 
-.pc-tab {
-  padding: 0.5rem 1rem;
-  border: none;
-  background: none;
+.pc-config-input {
+  padding: 0.375rem 0.5rem;
+  border: 1px solid #d1d5db;
+  border-radius: 0.375rem;
   font-size: 0.875rem;
-  font-weight: 500;
-  color: #6b7280;
-  cursor: pointer;
-  border-bottom: 2px solid transparent;
-  margin-bottom: -2px;
-  transition: color 0.15s, border-color 0.15s;
+  color: #1a1a1a;
 }
 
-.pc-tab:hover {
+.pc-config-plants {
+  position: relative;
+}
+
+.pc-config-picker-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.375rem 0.75rem;
+  border: 1px solid #d1d5db;
+  border-radius: 0.375rem;
+  background: #fff;
+  font-size: 0.875rem;
+  cursor: pointer;
   color: #374151;
 }
 
-.pc-tab--active {
-  color: #059669;
-  border-bottom-color: #059669;
+.pc-config-picker-btn:hover {
+  border-color: #9ca3af;
 }
 
-.pc-main {
-  padding: 1rem 0;
+.pc-config-chevron {
+  font-size: 0.625rem;
 }
 
-.pc-main h2 {
+.pc-config-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 10;
+  margin-top: 0.25rem;
+  width: 240px;
+  max-height: 320px;
+  background: #fff;
+  border: 1px solid #d1d5db;
+  border-radius: 0.375rem;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.1);
+  display: flex;
+  flex-direction: column;
+}
+
+.pc-config-dropdown-actions {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.pc-config-dropdown-actions button {
+  padding: 0.25rem 0.5rem;
+  border: 1px solid #d1d5db;
+  border-radius: 0.25rem;
+  background: #f9fafb;
+  font-size: 0.75rem;
+  cursor: pointer;
+  color: #374151;
+}
+
+.pc-config-dropdown-actions button:hover {
+  background: #e5e7eb;
+}
+
+.pc-config-dropdown-list {
+  overflow-y: auto;
+  padding: 0.25rem 0;
+}
+
+.pc-config-plant-option {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0.5rem;
+  font-size: 0.8125rem;
+  cursor: pointer;
+  text-transform: capitalize;
+}
+
+.pc-config-plant-option:hover {
+  background: #f3f4f6;
+}
+
+/* Calendar grid */
+
+.pc-calendar-legend {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+  font-size: 0.75rem;
+  color: #6b7280;
+}
+
+.pc-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.pc-calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+
+@media (max-width: 768px) {
+  .pc-calendar-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .pc-calendar-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.pc-month {
+  border: 1px solid #e5e7eb;
+  border-radius: 0.375rem;
+  padding: 0.5rem;
+}
+
+.pc-month-name {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 0.25rem;
+  color: #374151;
+}
+
+.pc-month-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 1px;
+}
+
+.pc-day-header {
+  font-size: 0.625rem;
+  font-weight: 600;
+  text-align: center;
+  color: #9ca3af;
+  padding: 0.125rem 0;
+}
+
+.pc-day {
+  position: relative;
+  text-align: center;
+  padding: 0.125rem;
+  min-height: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.125rem;
+}
+
+.pc-day--empty {
+  min-height: 1.5rem;
+}
+
+.pc-day--has-events {
+  background: #f0fdf4;
+}
+
+.pc-day-num {
+  font-size: 0.6875rem;
+  line-height: 1;
+  color: #374151;
+}
+
+.pc-dots {
+  display: flex;
+  gap: 1px;
+  margin-top: 1px;
+}
+
+.pc-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.pc-dot--start {
+  background: #8b5cf6;
+}
+
+.pc-dot--sow {
+  background: #059669;
+}
+
+.pc-dot--transplant {
+  background: #d97706;
+}
+
+/* Agenda */
+
+.pc-agenda-title {
   font-size: 1.125rem;
   font-weight: 600;
-  margin: 0 0 0.5rem;
+  margin: 0 0 0.75rem;
 }
 
-.pc-main p {
+.pc-agenda-empty {
   color: #6b7280;
+  font-size: 0.875rem;
   margin: 0;
+}
+
+.pc-agenda-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.pc-agenda-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.pc-agenda-month {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #374151;
+  margin: 0;
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.pc-agenda-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  padding: 0.25rem 0;
+  border-left: 3px solid transparent;
+  padding-left: 0.5rem;
+}
+
+.pc-agenda-item--start {
+  border-left-color: #8b5cf6;
+}
+
+.pc-agenda-item--sow {
+  border-left-color: #059669;
+}
+
+.pc-agenda-item--transplant {
+  border-left-color: #d97706;
+}
+
+.pc-agenda-date {
+  color: #6b7280;
+  min-width: 4rem;
+  flex-shrink: 0;
+}
+
+.pc-agenda-plant {
+  font-weight: 500;
+  text-transform: capitalize;
+  flex: 1;
+  min-width: 0;
+}
+
+.pc-agenda-action {
+  font-size: 0.6875rem;
+  padding: 0.0625rem 0.375rem;
+  border-radius: 0.25rem;
+  white-space: nowrap;
+}
+
+.pc-agenda-action--start {
+  background: #ede9fe;
+  color: #6d28d9;
+}
+
+.pc-agenda-action--sow {
+  background: #d1fae5;
+  color: #047857;
+}
+
+.pc-agenda-action--transplant {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.pc-agenda-season {
+  font-size: 0.6875rem;
+  color: #9ca3af;
+  text-transform: capitalize;
 }

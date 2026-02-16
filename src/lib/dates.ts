@@ -23,3 +23,27 @@ export function plantingDate(frostDate: Date, offset: number | null): Date | nul
   if (offset === null) return null;
   return addDays(frostDate, offset);
 }
+
+/** Get the number of days in a month (0-indexed month). */
+export function daysInMonth(year: number, month: number): number {
+  return new Date(year, month + 1, 0).getDate();
+}
+
+/** Get the day of week the first of the month falls on (0=Sun). */
+export function firstDayOfMonth(year: number, month: number): number {
+  return new Date(year, month, 1).getDay();
+}
+
+/** Date key in YYYY-MM-DD format for use as a map key. */
+export function dateKey(date: Date): string {
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, "0");
+  const d = String(date.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
+
+/** Short month names. */
+export const MONTH_NAMES = [
+  "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+  "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
+] as const;

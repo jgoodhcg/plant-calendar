@@ -1,0 +1,64 @@
+#plant-calendar {
+  font-family: system-ui, -apple-system, sans-serif;
+  line-height: 1.5;
+  color: #1a1a1a;
+}
+
+.pc-widget {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.pc-header {
+  margin-bottom: 1.5rem;
+}
+
+.pc-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0 0 0.75rem;
+}
+
+.pc-tabs {
+  display: flex;
+  gap: 0.25rem;
+  border-bottom: 2px solid #e5e7eb;
+}
+
+.pc-tab {
+  padding: 0.5rem 1rem;
+  border: none;
+  background: none;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #6b7280;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.pc-tab:hover {
+  color: #374151;
+}
+
+.pc-tab--active {
+  color: #059669;
+  border-bottom-color: #059669;
+}
+
+.pc-main {
+  padding: 1rem 0;
+}
+
+.pc-main h2 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  margin: 0 0 0.5rem;
+}
+
+.pc-main p {
+  color: #6b7280;
+  margin: 0;
+}

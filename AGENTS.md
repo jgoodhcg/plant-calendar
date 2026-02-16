@@ -45,7 +45,7 @@ Template rules:
 | 1 | `bun run lint` | After every change |
 | 2 | `bun run build` | After code changes |
 | 3 | `bun run test` | Before completing work |
-| 4 | Manual browser check | After UI changes |
+| 4 | `bun run test:e2e` | After UI changes — takes screenshots for AI assessment |
 
 ## Allowed Commands
 
